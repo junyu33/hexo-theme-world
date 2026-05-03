@@ -1,6 +1,6 @@
 .head-nav {
 	overflow: hidden;
-	background-color: #f8f9fa;
+	background-color: #f5f5f5;
 	border-bottom: 1px solid #ececec;
 }
 
@@ -18,10 +18,12 @@
 	padding: 14px 16px;
 	text-decoration: none;
 	font-size: 17px;
+	font-weight: bold;
 }
 
 .head-nav a:hover {
 	color: #a7a7a7;
+	font-weight: bold;
 }
 
 .head-nav .right {

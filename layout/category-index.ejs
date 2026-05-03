@@ -1,30 +1,44 @@
 <div>
-	<div class="categories-wrap">
-		<% get_categories().forEach(function(category){ %>
-			<a href="<%- url_for_lang(page.lang, category.path) %>" class="btn" role="button">
-				<%= category.name %>
-			</a>
-		<% }) %>
-	</div>
-	
-	<% page.posts.forEach(function(category){ %>
-		<div class="posts-wrap" id="<%= category.name %>">
-			<h3 class="archive-tag">
-				<%= category.name %>
-			</h3>
-			<ul>
-				<% category.posts.forEach(function(post){ %>
-					<% if (post.lang == page.lang) { %>
-					<li>
-						<a class="post-title" href="<%- url_for(post.path) %>">
-							<%= post.title %>
-						</a>
-					</li>
-					<% } %>
-				<% }) %>
-			</ul>
-		</div>
-	<% }) %>
+  <!-- 按钮区：保留 categories-wrap。若你更想用 get_categories() 也可换回去 -->
+  <div class="categories-wrap">
+    <% (page.posts || []).forEach(function(category){ %>
+      <a href="<%- url_for_lang(page.lang, category.path) %>" class="btn" role="button">
+        <%= category.name %>
+      </a>
+    <% }) %>
+    <% /* 如需保持原行为：get_categories().forEach(function(category){ ... }) */ %>
+  </div>
+
+  <% (page.posts || []).forEach(function(category){ %>
+    <div class="posts-wrap" id="<%- category.name %>">
+      <h3 class="archive-tag"><%= category.name %></h3>
+      <ul>
+        <%
+          // —— 关键：分类内文章按日期降序，并按语言过滤 ——
+          var postsSorted = (category.posts && typeof category.posts.sort === 'function')
+            ? category.posts.sort('-date').toArray()   // Hexo PostList：先 sort('-date') 再 toArray()
+            : (category.posts || []).slice().sort(function(a, b) {
+                var av = a.date && a.date.valueOf ? a.date.valueOf() : 0;
+                var bv = b.date && b.date.valueOf ? b.date.valueOf() : 0;
+                return bv - av; // 降序
+              });
+
+          postsSorted = postsSorted.filter(function(post){
+            post.lang = post.lang || (page.lang);
+            return post.lang === page.lang;
+          });
+        %>
+        <% postsSorted.forEach(function(post){ %>
+          <li>
+            <!-- 需要日期就解注下面一行 -->
+            <span class="post-date"><%= date(post.date, 'YYYY-MM-DD') %></span>
+            <a class="post-title" href="<%- url_for(post.path) %>"><%= post.title %></a>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+  <% }) %>
 </div>
 
 <%- partial('_partial/paginator') %>
+

@@ -1,39 +1,55 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="<%= page && page.lang ? page.lang : (config.language || 'zh-CN') %>">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-	<script>hljs.highlightAll();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-	<% if (page.mathjax) { %>
-		<script>
-            window.MathJax = {
-                tex: {
-                    inlineMath: [['$', '$'], ['\\(', '\\)']]
-                },
-                options: {
-                    lazyMargin: "200px",
-                },
-                loader: {load: ['ui/lazy']}
+  <% if (page && page.alternate) { %>
+    <% Object.keys(page.alternate).forEach(function(lang){ %>
+      <link rel="alternate" hreflang="<%= lang %>" href="<%= full_url_for(page.alternate[lang]) %>">
+    <% }); %>
+  <% } %>
 
-            };
-        </script>
-        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-        <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-	<% } %>
+  <link rel="stylesheet" href="/vendor/highlight/github.min.css">
 
-	<%- css('css/style.css') %>
-	<title><%= config.title %></title>
+  <!-- RSS / Atom -->
+  <link rel="alternate" type="application/atom+xml" title="RSS" href="<%= full_url_for('/atom.xml') %>">
+
+  <script defer src="/vendor/highlight/highlight.min.js"></script>
+
+  <%- css('css/style.css') %>
+
+  <title><%= page && page.title ? page.title + ' | ' + config.title : config.title %></title>
 </head>
 
 <body>
-	<%- partial('_partial/header') %>
-	<div class="main">
-		<%- body %>
-	</div>
-</body>
+  <%- partial('_partial/header') %>
+  <div class="main">
+    <%- body %>
+  </div>
 
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.hljs) {
+      hljs.highlightAll();
+    }
+
+    var a = document.getElementById('mirror-switch');
+    if (!a) return;
+
+    var mainHost = 'blog.junyu33.me';
+    var cnHost = 'blog-cn.junyu33.me';
+    var path = window.location.pathname + window.location.search + window.location.hash;
+    var lang = a.getAttribute('data-lang') || 'zh';
+
+    if (window.location.hostname === cnHost) {
+      a.href = 'https://' + mainHost + path;
+      a.textContent = lang === 'en' ? 'Main Site' : '主站';
+    } else {
+      a.href = 'https://' + cnHost + path;
+      a.textContent = lang === 'en' ? 'CN Mirror' : '国内镜像';
+    }
+  });
+  </script>
+</body>
 </html>

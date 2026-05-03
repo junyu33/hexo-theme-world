@@ -196,3 +196,78 @@
 		max-width: 100%;
 	}
 }
+
+.post-lang-switch { margin-top: .5rem; font-size: .9rem; }
+.post-lang-switch a { margin-right: .75rem; text-decoration: none; }
+.post-lang-switch a:hover { text-decoration: underline; }
+
+/* container */
+.lang-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+/* pill button */
+.lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  padding: .4rem .7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,.12);
+  background: rgba(0,0,0,.03);
+  text-decoration: none;
+  font-size: .875rem;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+  transition: background .2s, border-color .2s, color .2s, transform .06s;
+}
+
+.lang-pill:hover { 
+  background: rgba(0,0,0,.06); 
+  border-color: rgba(0,0,0,.18);
+}
+
+.lang-pill:active { transform: translateY(1px); }
+
+/* active state */
+.lang-pill.is-active {
+  --accent: var(--color-accent, #0ea5e9); /* 若主题无变量则回退天蓝 */
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgba(14,165,233,.35);
+}
+
+.lang-pill .lang-code {
+  font-weight: 600;
+  font-variant: all-small-caps;
+  letter-spacing: .04em;
+  line-height: 1;
+}
+
+.lang-pill .lang-label { opacity: .85; }
+.lang-pill.is-active .lang-label { opacity: 1; }
+
+/* 深色模式优化 */
+@media (prefers-color-scheme: dark) {
+  .lang-pill {
+    border-color: rgba(255,255,255,.16);
+    background: rgba(255,255,255,.06);
+    box-shadow: 0 1px 2px rgba(0,0,0,.3);
+  }
+  .lang-pill:hover { background: rgba(255,255,255,.09); }
+}
+
+/* === 统一中英文代码块字体 === */
+.main code,
+.main pre,
+.main kbd,
+.main samp {
+  font-family: "Fira Code", "Source Code Pro", "Consolas", "Courier New", monospace, "Microsoft YaHei Mono", "PingFang SC";
+  font-size: 0.95em;
+  letter-spacing: 0;
+}

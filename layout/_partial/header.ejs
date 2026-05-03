@@ -1,30 +1,32 @@
 <div class="head-nav">
-	<div class="inner">
-		<a href="/">
-			<%= config.title %>
-		</a>
-		<div class="right">
-			<% if (page.lang == 'en') { %>
-				<a href="/">Home</a>
-				<a href="/archives">Archive</a>
-				<% if (get_categories().length > 0) { %>
-					<a href="/categories">Categories</a>
-				<% } %>
-				<% if (get_tags().length > 0) { %>
-					<a href="/tags">Tags</a>
-				<% } %>
-				<a href="/zh">中文站</a>
-			<% } else { %>
-				<a href="/zh">首页</a>
-				<a href="/zh/archives">归档</a>
-				<% if (get_categories().length > 0) { %>
-					<a href="/zh/categories">Categories</a>
-				<% } %>
-				<% if (get_tags().length > 0) { %>
-					<a href="/zh/tags">Tags</a>
-				<% } %>
-				<a href="/">English</a>
-			<% } %>
-		</div>
-	</div>
+        <div class="inner">
+                <a href="/">
+                        <%= config.title %>
+                </a>
+                <div class="right">
+                        <% if (page.lang == 'en') { %>
+                                <a href="/">Home</a>
+                                <a href="/archives">Archive</a>
+                                <% if (get_categories().length > 0) { %>
+                                        <a href="/categories">Categories</a>
+                                <% } %>
+                                <% if (get_tags().length > 0) { %>
+                                        <a href="/tags">Tags</a>
+                                <% } %>
+                                <a href="/zh">中文站</a>
+                                <a id="mirror-switch" href="https://blog-cn.junyu33.me/">CN Mirror</a>
+                        <% } else { %>
+                                <a href="/zh">首页</a>
+                                <a href="/zh/archives">归档</a>
+                                <% if (get_categories().length > 0) { %>
+                                        <a href="/zh/categories">分类</a>
+                                <% } %>
+                                <% if (get_tags().length > 0) { %>
+                                        <a href="/zh/tags">标签</a>
+                                <% } %>
+                                <a href="/">English</a>
+                                <a id="mirror-switch" href="https://blog-cn.junyu33.me/">国内镜像</a>
+                        <% } %>
+                </div>
+        </div>
 </div>
