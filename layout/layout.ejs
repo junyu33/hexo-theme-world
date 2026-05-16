@@ -13,7 +13,8 @@
   <link rel="stylesheet" href="/vendor/highlight/github.min.css">
 
   <!-- RSS / Atom -->
-  <link rel="alternate" type="application/atom+xml" title="RSS" href="<%= full_url_for('/atom.xml') %>">
+  <% var feedPath = page && page.lang === 'zh' ? '/zh/atom.xml' : '/en/atom.xml'; %>
+  <link rel="alternate" type="application/atom+xml" title="RSS" href="<%= feedPath %>">
 
   <script defer src="/vendor/highlight/highlight.min.js"></script>
 
