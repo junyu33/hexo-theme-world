@@ -12,6 +12,15 @@
   border: 0;
 }
 
+.main .post-excerpt {
+  margin-top: 10px;
+  color: #57606a;
+}
+
+.main .post-excerpt p:last-child {
+  margin-bottom: 0;
+}
+
 .main .post-hr {
   margin: 12px 0;
 }

@@ -15,6 +15,11 @@
                         <%= post.title %>
                     </a>
                 </h2>
+                <% if (post.excerpt) { %>
+                    <div class="post-excerpt">
+                        <%- post.excerpt %>
+                    </div>
+                <% } %>
                 <hr class="post-hr">
             </div>
 		<% } %>
