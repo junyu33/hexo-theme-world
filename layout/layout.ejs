@@ -8,6 +8,12 @@
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <% const description = /^(?:zh\/)?(?:index\.html)?$/.test(page.path)
+    ? config.description
+    : is_post() && strip_html(page.excerpt).replace(/\s+/g, ' ').trim(); %>
+  <% if (description) { %>
+    <meta name="description" content="<%- escape_html(description).replace(/&amp;(?=[#a-z\d]+;)/gi, '&') %>">
+  <% } %>
 
   <% if (page && typeof page.path === 'string') { %>
     <link rel="canonical" href="<%= new URL('/' + page.path.replace(/^\/+/, '').replace(/(^|\/)index\.html$/, '$1'), 'https://blog.junyu33.me').href %>">
