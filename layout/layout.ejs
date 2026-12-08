@@ -1,8 +1,17 @@
 <!DOCTYPE html>
 <html lang="<%= page && page.lang ? page.lang : (config.language || 'zh-CN') %>">
 <head>
+  <script>
+    try {
+      if (localStorage.getItem('blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <% if (page && typeof page.path === 'string') { %>
+    <link rel="canonical" href="<%= new URL('/' + page.path.replace(/^\/+/, '').replace(/(^|\/)index\.html$/, '$1'), 'https://blog.junyu33.me').href %>">
+  <% } %>
 
   <% if (page && page.alternate) { %>
     <% Object.keys(page.alternate).forEach(function(lang){ %>
@@ -19,6 +28,7 @@
   <script defer src="/vendor/highlight/highlight.min.js"></script>
 
   <%- css('css/style.css') %>
+  <%- css('css/theme.css') %>
 
   <title><%= page && page.title ? page.title + ' | ' + config.title : config.title %></title>
 </head>
@@ -28,6 +38,26 @@
   <div class="main">
     <%- body %>
   </div>
+
+  <% var themeZh = page && page.lang === 'zh'; %>
+  <button id="theme-toggle" type="button" aria-label="<%= themeZh ? '深色模式' : 'Dark mode' %>" aria-pressed="false" hidden>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>
+    </svg>
+  </button>
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeRoot = document.documentElement;
+    const syncThemeToggle = () => themeToggle.setAttribute('aria-pressed', String(themeRoot.dataset.theme === 'dark'));
+    themeToggle.addEventListener('click', () => {
+      themeRoot.dataset.theme = themeRoot.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('blog-theme', themeRoot.dataset.theme); } catch {}
+      syncThemeToggle();
+    });
+    syncThemeToggle();
+    themeToggle.hidden = false;
+  </script>
 
   <script>
   document.addEventListener('DOMContentLoaded', function () {
