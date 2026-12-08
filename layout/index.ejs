@@ -1,4 +1,5 @@
 <div>
+    <% var firstPost = true; %>
 	<% page.posts.forEach(function(post) { %>
 		<% if (post.lang == page.lang) { %>
             <div class="post-item">
@@ -17,10 +18,11 @@
                 </h2>
                 <% if (post.excerpt) { %>
                     <div class="post-excerpt">
-                        <%- post.excerpt %>
+                        <%- firstPost ? post.excerpt : lazy_excerpt_images(post.excerpt) %>
                     </div>
                 <% } %>
                 <hr class="post-hr">
+                <% firstPost = false; %>
             </div>
 		<% } %>
 	<% }) %>
