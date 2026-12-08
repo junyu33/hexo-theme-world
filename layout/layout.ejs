@@ -41,9 +41,9 @@
 
 <body>
   <%- partial('_partial/header') %>
-  <div class="main">
+  <main class="main">
     <%- body %>
-  </div>
+  </main>
 
   <% var themeZh = page && page.lang === 'zh'; %>
   <button id="theme-toggle" type="button" aria-label="<%= themeZh ? '深色模式' : 'Dark mode' %>" aria-pressed="false" hidden>
